@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عرض السورة</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>عرض السورة</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="dua.html">الأدعية</a>
+    </nav>
+  </header>
+  <main id="container">
+    <div id="surah-meta"></div>
+    <ol id="ayahs"></ol>
+  </main>
+  <footer>
+    <small>نموذج تجريبي — المعطيات من ملفات JSON محلية.</small>
+  </footer>
+  <script>
+    async function loadSurah() {
+      const params = new URLSearchParams(location.search);
+      const num = params.get('num') || '1';
+      const file = `data/surah/${num.padStart(3,'0')}.json`;
+      try {
+        const res = await fetch(file);
+        const data = await res.json();
+        document.title = data.name + ' — عرض السورة';
+        document.getElementById('surah-meta').innerHTML =
+          `<h2>${data.name}</h2><p>عدد الآيات: ${data.ayahs.length}</p>`;
+        const ol = document.getElementById('ayahs');
+        data.ayahs.forEach((a,i)=>{
+          const li = document.createElement('li');
+          li.textContent = a;
+          ol.appendChild(li);
+        });
+      } catch(e) {
+        document.getElementById('container').innerHTML = '<p>تعذر تحميل السورة.</p>';
+      }
+    }
+    loadSurah();
+  </script>
+</body>
+</html>

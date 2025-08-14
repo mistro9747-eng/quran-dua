@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الأدعية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>الأدعية القرآنية</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="surah.html?num=1">سورة الفاتحة</a>
+    </nav>
+  </header>
+  <main>
+    <div id="filters">
+      <input id="duaSearch" type="search" placeholder="ابحث عن دعاء">
+      <button id="btnDuaSearch">بحث</button>
+    </div>
+    <div id="duaList"></div>
+  </main>
+  <footer>
+    <small>جميع الأدعية هنا من القرآن الكريم مع الإشارة للسورة والآية.</small>
+  </footer>
+  <script>
+    let duas = [];
+    function render(list){
+      const container = document.getElementById('duaList');
+      container.innerHTML = '';
+      list.forEach(d=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `<h3>${d.title}</h3>
+                          <p class="ayah">${d.text}</p>
+                          <p class="ref">[${d.surah} : ${d.ayah}]</p>`;
+        container.appendChild(card);
+      });
+    }
+    async function load(){
+      const res = await fetch('data/duas.json');
+      duas = await res.json();
+      render(duas);
+    }
+    function search(){
+      const q = document.getElementById('duaSearch').value.trim();
+      if(!q){ render(duas); return; }
+      const re = new RegExp(q, 'i');
+      render(duas.filter(d => re.test(d.text) || re.test(d.title)));
+    }
+    document.getElementById('btnDuaSearch').addEventListener('click', search);
+    document.getElementById('duaSearch').addEventListener('keydown', e=>{ if(e.key==='Enter') search(); });
+    load();
+  </script>
+</body>
+</html>

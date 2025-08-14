@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موقع القرآن والأدعية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>موقع القرآن الكريم والأدعية</h1>
+    <nav>
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="surah.html?num=1">سورة الفاتحة</a>
+      <a href="dua.html">الأدعية</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h2>مرحبًا بك</h2>
+      <p>هذا نموذج أولي لموقع بسيط يعرض سورًا من القرآن الكريم وأدعية مختارة من القرآن.</p>
+      <div class="search">
+        <input id="q" type="search" placeholder="ابحث في السور أو الأدعية">
+        <button id="btnSearch">بحث</button>
+      </div>
+      <div id="results"></div>
+    </section>
+    <section>
+      <h3>تصفح سريع</h3>
+      <ul>
+        <li><a href="surah.html?num=1">سورة الفاتحة</a></li>
+        <li><a href="dua.html">أدعية قرآنية</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <small>المحتوى القرآني عربي فقط (نص عثماني) — للاستخدام التعليمي. يرجى إضافة بقية السور لاحقًا.</small>
+  </footer>
+  <script src="search.js"></script>
+</body>
+</html>
